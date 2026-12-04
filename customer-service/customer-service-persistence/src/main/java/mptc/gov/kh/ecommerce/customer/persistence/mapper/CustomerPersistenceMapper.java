@@ -1,5 +1,6 @@
 package mptc.gov.kh.ecommerce.customer.persistence.mapper;
 
+import mptc.gov.kh.ecommerce.customer.domain.dto.CustomerResult;
 import mptc.gov.kh.ecommerce.customer.persistence.entity.CustomerEntity;
 import mptc.gov.kh.ecommerce.domain.valueobject.PhoneNumber;
 import mptc.gov.kh.ecommerce.entity.Customer;
@@ -9,9 +10,10 @@ import org.mapstruct.Named;
 
 @Mapper(componentModel = "spring")
 public interface CustomerPersistenceMapper {
+
     @Mapping(source="id.value", target = "id")
     @Mapping(source="email.value", target = "email")
-    @Mapping(source="phoneNumber.number", target = "phoneNumber")
+    @Mapping(source="phoneNumber.value", target = "phoneNumber")
     CustomerEntity customerToCustomerEntity(Customer customer);
 
 
@@ -24,4 +26,9 @@ public interface CustomerPersistenceMapper {
     default PhoneNumber toPhoneNumber(String phoneNumber) {
         return phoneNumber == null ? null : new PhoneNumber(phoneNumber);
     }
+
+    CustomerResult toCustomerResult(CustomerEntity customerEntity);
+
+    CustomerResult customerEntityToCustomerResult(CustomerEntity customerEntity);
+
 }
