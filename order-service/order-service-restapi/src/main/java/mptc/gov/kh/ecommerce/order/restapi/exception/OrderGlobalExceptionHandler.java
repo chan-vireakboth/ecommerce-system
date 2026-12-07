@@ -14,7 +14,7 @@ public class OrderGlobalExceptionHandler extends GlobalExceptionHandler {
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(OrderDomainException.class)
-    public RestApiErrorResponse<?> handleOrderDomainException(OrderDomainException e){
+    public RestApiErrorResponse<?> handleOrderDomainException(OrderDomainException e) {
         return RestApiErrorResponse.builder()
                 .code(HttpStatus.BAD_REQUEST.getReasonPhrase())
                 .message(e.getMessage())
@@ -23,7 +23,7 @@ public class OrderGlobalExceptionHandler extends GlobalExceptionHandler {
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(BusinessPersistenceException.class)
-    public RestApiErrorResponse<?> handleOrderPersistenceException(BusinessPersistenceException e){
+    public RestApiErrorResponse<?> handleOrderPersistenceException(BusinessPersistenceException e) {
         return RestApiErrorResponse.builder()
                 .code(HttpStatus.BAD_REQUEST.getReasonPhrase())
                 .message(e.getMessage())

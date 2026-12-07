@@ -12,19 +12,30 @@
     <artifactId>customer-service-main</artifactId>
 
     <dependencies>
+
         <dependency>
             <groupId>com.alibaba.cloud</groupId>
             <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
-        </dependency>
+
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
             <version>3.1.1</version>
         </dependency>
+
+        <!-- Nacos Config -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+
+        <!-- Nacos Discovery -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>mptc.gov.kh</groupId>
             <artifactId>common-domain</artifactId>
@@ -32,28 +43,35 @@
         <dependency>
             <groupId>mptc.gov.kh</groupId>
             <artifactId>customer-domain-core</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>mptc.gov.kh</groupId>
             <artifactId>customer-application-service</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>mptc.gov.kh</groupId>
             <artifactId>customer-service-restapi</artifactId>
-            <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>mptc.gov.kh</groupId>
+            <artifactId>customer-service-messaging</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>mptc.gov.kh</groupId>
             <artifactId>customer-service-persistence</artifactId>
-            <version>${project.version}</version>
         </dependency>
+
         <dependency>
             <groupId>mptc.gov.kh</groupId>
             <artifactId>customer-service-client</artifactId>
-            <version>${project.version}</version>
         </dependency>
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
+        </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
@@ -70,32 +88,11 @@
             <scope>runtime</scope>
         </dependency>
 
-
-        <!-- Nacos Config -->
-        <dependency>
-            <groupId>com.alibaba.cloud</groupId>
-            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
-        </dependency>
-
-        <!-- Nacos 服务发现 -->
-        <dependency>
-            <groupId>com.alibaba.cloud</groupId>
-            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-        </dependency>
-        <!-- 服务发现：OpenFeign服务调用 -->
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-openfeign</artifactId>
-        </dependency>
-        <!-- 负载均衡器 -->
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-loadbalancer</artifactId>
-        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-session-data-redis</artifactId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
+
     </dependencies>
 
 </project>

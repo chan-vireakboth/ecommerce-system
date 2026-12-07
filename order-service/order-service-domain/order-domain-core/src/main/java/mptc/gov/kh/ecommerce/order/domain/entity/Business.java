@@ -6,7 +6,7 @@ import mptc.gov.kh.ecommerce.domain.valueobject.BusinessId;
 import java.util.List;
 
 public class Business extends AggregateRoot<BusinessId> {
-    private List<Product> products;
+    private final List<Product> products;
     private final boolean active;
 
     public List<Product> getProducts() {
@@ -17,15 +17,16 @@ public class Business extends AggregateRoot<BusinessId> {
         return active;
     }
 
-    public static Builder builder() {
-        return new Builder();
-    }
-
     private Business(Builder builder) {
         super.setId(builder.id);
         products = builder.products;
         active = builder.active;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
 
     public static final class Builder {
         private BusinessId id;

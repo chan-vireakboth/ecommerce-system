@@ -1,11 +1,11 @@
 package mptc.gov.kh.ecommerce.order.persistence.adapter;
 
-import lombok.RequiredArgsConstructor;
 import mptc.gov.kh.ecommerce.order.domain.entity.Order;
-import mptc.gov.kh.ecommerce.order.domain.port.output.OrderRepository;
+import mptc.gov.kh.ecommerce.order.domain.port.ouput.repository.OrderRepository;
 import mptc.gov.kh.ecommerce.order.persistence.entity.OrderEntity;
 import mptc.gov.kh.ecommerce.order.persistence.mapper.OrderPersistenceMapper;
 import mptc.gov.kh.ecommerce.order.persistence.repository.OrderJpaRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -17,14 +17,17 @@ public class OrderRepositoryAdapter implements OrderRepository {
 
     @Override
     public Order saveOrder(Order order) {
-        //Map Order to OrderEntity
+        // Map Order to OrderEntity
         OrderEntity orderEntity = orderPersistenceMapper.orderToOrderEntity(order);
+
         orderEntity.getOrderAddress().setOrder(orderEntity);
         orderEntity.getItems()
                 .forEach(orderItemEntity -> orderItemEntity.setOrder(orderEntity));
-        //Save into database
+
+        // Save into database
         OrderEntity savedOrderEntity = orderJpaRepository.save(orderEntity);
-        //Map OrderEntity to Order
+        // Map OrderEntity to Order
         return orderPersistenceMapper.orderEntityToOrder(savedOrderEntity);
     }
+
 }

@@ -18,7 +18,37 @@ import java.util.UUID;
 @EnableJpaRepositories(basePackages = {"mptc.gov.kh.ecommerce.business.persistence"})
 @SpringBootApplication
 public class BusinessServiceApplication {
-    public static void main(String[] args) {
+
+    static void main(String[] args) {
         SpringApplication.run(BusinessServiceApplication.class, args);
+    }
+
+    @Bean
+    CommandLineRunner seedDatabase(BusinessJpaRepository businessRepository) {
+        return args -> {
+            UUID businessId = UUID.randomUUID();
+
+            BusinessEntity firstProduct = new BusinessEntity();
+            firstProduct.setBusinessId(businessId);
+            firstProduct.setProductId(UUID.randomUUID());
+            firstProduct.setBusinessName("Office Supply");
+            firstProduct.setBusinessActive(true);
+            firstProduct.setProductName("Office Chair");
+            firstProduct.setProductPrice(new BigDecimal("120"));
+            firstProduct.setProductAvailable(true);
+            businessRepository.save(firstProduct);
+
+            BusinessEntity secondProduct = new BusinessEntity();
+            secondProduct.setBusinessId(businessId);
+            secondProduct.setProductId(UUID.randomUUID());
+            secondProduct.setBusinessName("Office Supply");
+            secondProduct.setBusinessActive(true);
+            secondProduct.setProductName("Desk Lamp");
+            secondProduct.setProductPrice(new BigDecimal("35"));
+            secondProduct.setProductAvailable(true);
+            businessRepository.save(secondProduct);
+
+            log.info("Seeded businessId={}, productIds={}, {}", businessId, firstProduct.getProductId(), secondProduct.getProductId());
+        };
     }
 }

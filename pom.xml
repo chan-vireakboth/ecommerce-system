@@ -5,9 +5,10 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
+
     <groupId>mptc.gov.kh</groupId>
     <artifactId>ecommerce-system</artifactId>
     <version>0.0.1-SNAPSHOT</version>
@@ -17,54 +18,56 @@
     <modules>
         <module>common</module>
         <module>order-service</module>
-        <module>order-service/order-service-domain</module>
         <module>customer-service</module>
-        <module>customer-service/customer-service-domain</module>
-        <module>payment-service</module>
-        <module>payment-service/payment-service-domain</module>
         <module>business-service</module>
-        <module>business-service/business-service-domain</module>
+        <module>payment-service</module>
         <module>gateway-service</module>
-        <module>user-servive</module>
-        <module>customer-service/customer-service-client</module>
+        <module>user-service</module>
+        <module>notification-service</module>
+        <module>common/common-rocketmq</module>
     </modules>
 
     <properties>
         <java.version>25</java.version>
         <mapstruct.version>1.6.3</mapstruct.version>
-        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
+        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
         <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
-        <spring-cloud.version>2025.1.2</spring-cloud.version>
+        <spring-cloud.version>2026.0.0</spring-cloud.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
-                <artifactId>customer-service-client</artifactId>
+                <artifactId>common-rocketmq</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
                 <artifactId>common-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
-            <dependency>
-                <groupId>mptc.gov.kh</groupId>
-                <artifactId>common-restapi</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>mptc.gov.kh</groupId>
-                <artifactId>common-persistence</artifactId>
-                <version>${project.version}</version>
-            </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
                 <artifactId>common-domain</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>common-restapi</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>common-persistence</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
                 <artifactId>order-domain-core</artifactId>
@@ -95,77 +98,129 @@
                 <artifactId>order-service-main</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
                 <artifactId>customer-domain-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
                 <artifactId>customer-application-service</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
-                <artifactId>customer-service-restapi</artifactId>
+                <artifactId>customer-service-main</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
                 <artifactId>customer-service-persistence</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
-                <artifactId>payment-domain-core</artifactId>
+                <artifactId>customer-service-restapi</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
-                <artifactId>payment-application-service</artifactId>
+                <artifactId>customer-service-messaging</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
-                <artifactId>payment-service-persistence</artifactId>
+                <artifactId>customer-service-client</artifactId>
                 <version>${project.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
-                <artifactId>user-main</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>mptc.gov.kh</groupId>
-                <artifactId>user-entity</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>mptc.gov.kh</groupId>
-                <artifactId>user-biz</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>mptc.gov.kh</groupId>
-                <artifactId>user-controller</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-            <groupId>mptc.gov.kh</groupId>
                 <artifactId>business-domain-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
-            <dependency>
-                <groupId>mptc.gov.kh</groupId>
-                <artifactId>business-service-persistence</artifactId>
-                <version>${project.version}</version>
-            </dependency>
+
             <dependency>
                 <groupId>mptc.gov.kh</groupId>
                 <artifactId>business-application-service</artifactId>
                 <version>${project.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>business-service-main</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>business-service-persistence</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>payment-domain-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>payment-application-service</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>payment-service-persistence</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>payment-service-main</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>payment-service-messaging</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>user-main</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>user-controller</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>user-entity</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>mptc.gov.kh</groupId>
+                <artifactId>user-biz</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+
+            <!-- Spring Cloud -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
@@ -180,6 +235,7 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -189,6 +245,7 @@
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
+
         <dependency>
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
@@ -205,29 +262,31 @@
                 <configuration>
                     <release>${java.version}</release>
 
-                <annotationProcessorPaths>
+                    <annotationProcessorPaths>
 
-                    <!-- 1. Lombok MUST come first -->
-                    <path>
-                        <groupId>org.projectlombok</groupId>
-                        <artifactId>lombok</artifactId>
-                        <version>${lombok.version}</version>
-                    </path>
+                        <!-- 1. Lombok MUST come first -->
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
 
-                    <!-- 2. Bridge between Lombok and MapStruct -->
-                    <path>
-                        <groupId>org.projectlombok</groupId>
-                        <artifactId>lombok-mapstruct-binding</artifactId>
-                        <version>${lombok-mapstruct-binding.version}</version>
-                    </path>
+                        <!-- 2. Bridge between Lombok and MapStruct -->
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok-mapstruct-binding</artifactId>
+                            <version>${lombok-mapstruct-binding.version}</version>
+                        </path>
 
-                    <!-- 3. MapStruct processor last -->
-                    <path>
-                        <groupId>org.mapstruct</groupId>
-                        <artifactId>mapstruct-processor</artifactId>
-                        <version>${mapstruct.version}</version>
-                    </path>
-                </annotationProcessorPaths>
+                        <!-- 3. MapStruct processor last -->
+                        <path>
+                            <groupId>org.mapstruct</groupId>
+                            <artifactId>mapstruct-processor</artifactId>
+                            <version>${mapstruct.version}</version>
+                        </path>
+
+                    </annotationProcessorPaths>
+
                 </configuration>
             </plugin>
         </plugins>

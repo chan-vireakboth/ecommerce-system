@@ -7,6 +7,9 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface CustomerPersistenceMapper {
+
     @Mapping(source = "id", target = "id.value")
     Customer customerEntityToCustomer(CustomerEntity customerEntity);
+
+
 }

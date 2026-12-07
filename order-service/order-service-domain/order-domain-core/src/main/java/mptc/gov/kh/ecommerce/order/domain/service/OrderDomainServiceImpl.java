@@ -14,25 +14,28 @@ import java.util.List;
 
 
 public class OrderDomainServiceImpl implements OrderDomainService {
+
     @Override
     public OrderCreatedEvent validateAndInitiateOrder(Order order, Business business) {
-        //Validate business
+        // Validate business
         if (!business.isActive()) {
-            throw new OrderDomainException("Business with ID: " + business.getId().value() + " is not currently active");
+            throw new OrderDomainException("Business wit ID: " +  business.getId() + "is not currently active");
         }
 
-        //Set order product information
+        // Set order product information
         order.getItems().forEach(orderItem -> {
             business.getProducts().forEach(businessProduct -> {
                 Product currentProduct = orderItem.getProduct();
-                if(businessProduct.equals(currentProduct)){
-                    currentProduct.updateConfirmedNameAndPrice(businessProduct.getName(), businessProduct.getPrice());
+                if (businessProduct.equals(currentProduct)) {
+                    currentProduct.updateConfirmedNameAndPrice(businessProduct.getName(),
+                            businessProduct.getPrice());
                 }
             });
         });
 
         order.validateOrder();
         order.initializeOrder();
+
         return new OrderCreatedEvent(order, ZonedDateTime.now(ZoneId.of("UTC")));
     }
 

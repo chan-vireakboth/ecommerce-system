@@ -1,13 +1,13 @@
 package mptc.gov.kh.ecommerce.order.restapi.controller;
 
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import mptc.gov.kh.ecommerce.order.domain.dto.CreateOrderCommand;
 import mptc.gov.kh.ecommerce.order.domain.dto.CreateOrderResult;
 import mptc.gov.kh.ecommerce.order.domain.usecase.CreateOrderUseCase;
 import mptc.gov.kh.ecommerce.order.restapi.dto.OrderCreateRequest;
 import mptc.gov.kh.ecommerce.order.restapi.dto.OrderCreateResponse;
 import mptc.gov.kh.ecommerce.order.restapi.mapper.OrderWebMapper;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,7 +18,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class OrderCommandController {
 
-    //Declare required dependencies
+    // Declare required dependency
     private final CreateOrderUseCase createOrderUseCase;
     private final OrderWebMapper orderWebMapper;
 
@@ -26,14 +26,16 @@ public class OrderCommandController {
     @PostMapping
     public OrderCreateResponse createOrder(
             @Valid @RequestBody OrderCreateRequest orderCreateRequest
-    ){
-        //Mapping logic
-        CreateOrderCommand createOrderCommand = orderWebMapper.orderCreateRequesttoCreateOrderCommand(orderCreateRequest);
+    ) {
+        // Mapping logic
+        CreateOrderCommand createOrderCommand = orderWebMapper
+                .orderCreateRequestToCreateOrderCommand(orderCreateRequest);
 
-        //UseCase logic
+        // UseCase logic
         CreateOrderResult createOrderResult = createOrderUseCase.execute(createOrderCommand);
 
-        //Mapping logic
+        // Mapping logic
         return orderWebMapper.createOrderResultToOrderCreateResponse(createOrderResult);
     }
+
 }

@@ -1,6 +1,4 @@
 package mptc.gov.kh.ecommerce.domain.valueobject;
 
-public record PhoneNumber(
-        String value
-) {
+public record PhoneNumber(String value) {
 }

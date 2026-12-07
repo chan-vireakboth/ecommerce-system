@@ -5,13 +5,13 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>mptc.gov.kh</groupId>
-        <artifactId>ecommerce-system</artifactId>
+        <artifactId>order-service</artifactId>
         <version>0.0.1-SNAPSHOT</version>
-        <relativePath>../../pom.xml</relativePath>
     </parent>
 
     <artifactId>order-service-domain</artifactId>
     <packaging>pom</packaging>
+
     <modules>
         <module>order-domain-core</module>
         <module>order-application-service</module>

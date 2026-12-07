@@ -10,8 +10,10 @@
     </parent>
 
     <artifactId>order-service</artifactId>
+
     <packaging>pom</packaging>
     <modules>
+        <module>order-service-domain</module>
         <module>order-service-persistence</module>
         <module>order-service-restapi</module>
         <module>order-service-messaging</module>

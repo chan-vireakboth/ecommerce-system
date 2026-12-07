@@ -2,7 +2,7 @@
 server:
   port: 8550
   forward-headers-strategy: framework
-  
+
 spring:
   application:
     name: order-service
@@ -26,6 +26,7 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8888/realms/ecommerce
+
   datasource:
     driver-class-name: org.postgresql.Driver
     username: ecommerce_usr
@@ -38,3 +39,8 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: ${spring.application.name}-group

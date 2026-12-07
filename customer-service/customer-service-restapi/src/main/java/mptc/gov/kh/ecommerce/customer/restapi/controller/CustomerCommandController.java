@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import mptc.gov.kh.ecommerce.customer.domain.dto.*;
 import mptc.gov.kh.ecommerce.customer.domain.usecase.CreateCustomerUseCase;
 import mptc.gov.kh.ecommerce.customer.domain.usecase.DeactivateCustomerUseCase;
+import mptc.gov.kh.ecommerce.customer.domain.usecase.DeleteCustomerUseCase;
 import mptc.gov.kh.ecommerce.customer.domain.usecase.UpdateCustomerUseCase;
 import mptc.gov.kh.ecommerce.customer.restapi.dto.CustomerCreateRequest;
 import mptc.gov.kh.ecommerce.customer.restapi.dto.CustomerCreateResponse;

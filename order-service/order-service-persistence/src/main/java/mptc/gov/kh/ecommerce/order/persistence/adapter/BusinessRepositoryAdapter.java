@@ -1,7 +1,7 @@
 package mptc.gov.kh.ecommerce.order.persistence.adapter;
 
 import mptc.gov.kh.ecommerce.order.domain.entity.Business;
-import mptc.gov.kh.ecommerce.order.domain.port.output.BusinessRepository;
+import mptc.gov.kh.ecommerce.order.domain.port.ouput.repository.BusinessRepository;
 import mptc.gov.kh.ecommerce.order.persistence.entity.BusinessEntity;
 import mptc.gov.kh.ecommerce.order.persistence.mapper.BusinessPersistenceMapper;
 import mptc.gov.kh.ecommerce.order.persistence.repository.BusinessJpaRepository;

@@ -1,6 +1,8 @@
 package mptc.gov.kh.ecommerce.order;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,7 +16,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class NacosConfigController {
 
-    private final NacosConfigProps nacosConfigProps;
+   private final NacosConfigProps nacosConfigProps;
 
     @GetMapping
     public Map<String, Object> getConfig() {
@@ -26,7 +28,8 @@ public class NacosConfigController {
     }
 
     @GetMapping("/secured")
-    public Map<String, Object> getSecureConfig(@AuthenticationPrincipal Jwt jwt) {
+    public Map<String, Object> getSecuredConfig(@AuthenticationPrincipal Jwt jwt) {
+        System.out.println("getSecuredConfig: " + jwt.getTokenValue());
         return Map.of(
                 "serviceName", nacosConfigProps.getName(),
                 "serviceBasicInfo", nacosConfigProps.getBasicInfo(),
@@ -34,4 +37,5 @@ public class NacosConfigController {
                 "accessToken", jwt.getTokenValue()
         );
     }
+
 }

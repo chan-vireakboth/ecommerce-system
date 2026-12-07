@@ -15,6 +15,7 @@ import java.util.UUID;
 @Table(name = "order_items")
 @IdClass(OrderItemIdEntity.class)
 public class OrderItemEntity {
+
     @Id
     private Integer id;
 

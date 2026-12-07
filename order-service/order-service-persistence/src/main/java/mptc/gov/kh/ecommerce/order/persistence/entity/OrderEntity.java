@@ -1,21 +1,21 @@
 package mptc.gov.kh.ecommerce.order.persistence.entity;
 
+import mptc.gov.kh.ecommerce.domain.valueobject.OrderStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import mptc.gov.kh.ecommerce.domain.valueobject.OrderStatus;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
-//JPA Entity must be POJO (Plan Old Java Object) Class
+// JPA Entity must be POJO (Plain Old Java Object) class
 @Getter
 @Setter
 @NoArgsConstructor
-@Entity //ORM: Create table name
-@Table(name = "orders") //Change table name
+@Entity // Create table name = order
+@Table(name = "orders")
 public class OrderEntity {
     @Id
     private UUID id;
@@ -37,5 +37,6 @@ public class OrderEntity {
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
 
-    private String failureMessages; //message1; message2
+    private String failureMessages; // message1;message2
+
 }

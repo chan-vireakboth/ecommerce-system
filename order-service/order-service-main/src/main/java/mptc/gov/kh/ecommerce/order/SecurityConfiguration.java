@@ -1,6 +1,5 @@
 package mptc.gov.kh.ecommerce.order;
 
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -14,28 +13,29 @@ public class SecurityConfiguration {
 
     @Bean
     public SecurityFilterChain appFilterChain(HttpSecurity http) {
-        //1. Endpoints (secure, policy, permit)
+        // 1. Endpoints (secured, policy, permit)
         http.authorizeHttpRequests(endpoint -> endpoint
-                .requestMatchers("/nacos-config").permitAll()
+                .requestMatchers("/nacos/config").permitAll()
                 .anyRequest().authenticated()
         );
 
-        //2. Stateless
+        // 2. Stateless
         http.sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
         );
 
-        //3. Disable CSRF(Cross Site Request Forgery)
+        // 3. Disable (Cross-site Request Forgery) CSRF
         http.csrf(AbstractHttpConfigurer::disable);
 
-        //4. Disable form login
+        // 4. Disable form login
         http.formLogin(AbstractHttpConfigurer::disable);
 
-        //5. Security mechanism
+        // 5. Security mechanism
         http.oauth2ResourceServer(oauth2 -> oauth2
                 .jwt(Customizer.withDefaults())
         );
 
         return http.build();
     }
+
 }

@@ -6,5 +6,6 @@ public record StreetAddress(
         UUID id,
         String street,
         String postalCode,
-        String city) {
+        String city
+) {
 }

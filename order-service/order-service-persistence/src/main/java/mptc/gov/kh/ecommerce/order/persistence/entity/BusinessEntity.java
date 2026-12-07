@@ -14,9 +14,9 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
+@IdClass(BusinessIdEntity.class)
 @Entity
 @Table(name = "businesses")
-@IdClass(BusinessIdEntity.class) //Composite Primary Key
 public class BusinessEntity {
     @Id
     private UUID businessId;
@@ -25,6 +25,8 @@ public class BusinessEntity {
     private UUID productId;
 
     private Boolean businessActive;
+
     private String productName;
     private BigDecimal productPrice;
+
 }

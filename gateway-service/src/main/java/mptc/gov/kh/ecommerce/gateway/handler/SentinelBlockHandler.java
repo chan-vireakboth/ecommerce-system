@@ -25,7 +25,7 @@ public class SentinelBlockHandler implements BlockRequestHandler {
     public Mono<ServerResponse> handleRequest(ServerWebExchange exchange, Throwable ex) {
         if (ex instanceof DegradeException){
             Map<String, Object> result = new HashMap<>();
-            result.put("code", 502);
+            result.put("code", 503);
             result.put("message", "ISTAD Report: Service Unavailable");
             return ServerResponse.status(HttpStatus.SERVICE_UNAVAILABLE)
                     .contentType(MediaType.APPLICATION_JSON)
@@ -35,7 +35,7 @@ public class SentinelBlockHandler implements BlockRequestHandler {
         Map<String, Object> result = new HashMap<>();
         result.put("code", 429);
         result.put("message", "ISTAD Report: Request count exceeds the maximum limit");
-        return ServerResponse.status(HttpStatus.SERVICE_UNAVAILABLE)
+        return ServerResponse.status(HttpStatus.TOO_MANY_REQUESTS)
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(result);
     }

@@ -7,7 +7,6 @@ import lombok.Setter;
 import java.io.Serializable;
 import java.util.UUID;
 
-//Composite Primary Key
 @Getter
 @Setter
 @NoArgsConstructor

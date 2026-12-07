@@ -1,7 +1,5 @@
 package mptc.gov.kh.ecommerce.order.domain.dto;
 
-import jakarta.validation.constraints.NotNull;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 

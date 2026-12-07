@@ -12,7 +12,9 @@ import org.springframework.context.annotation.Configuration;
 @Setter
 @NoArgsConstructor
 public class NacosConfigProps {
+
     private String name;
     private String basicInfo;
     private String version;
+
 }
