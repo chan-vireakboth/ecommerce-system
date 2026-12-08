@@ -1,5 +1,6 @@
 package mptc.gov.kh.ecommerce.order.persistence.adapter;
 
+import mptc.gov.kh.ecommerce.domain.valueobject.OrderId;
 import mptc.gov.kh.ecommerce.order.domain.entity.Order;
 import mptc.gov.kh.ecommerce.order.domain.port.ouput.repository.OrderRepository;
 import mptc.gov.kh.ecommerce.order.persistence.entity.OrderEntity;
@@ -7,6 +8,8 @@ import mptc.gov.kh.ecommerce.order.persistence.mapper.OrderPersistenceMapper;
 import mptc.gov.kh.ecommerce.order.persistence.repository.OrderJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
@@ -29,5 +32,9 @@ public class OrderRepositoryAdapter implements OrderRepository {
         // Map OrderEntity to Order
         return orderPersistenceMapper.orderEntityToOrder(savedOrderEntity);
     }
-
+    @Override
+    public Optional<Order> findById(OrderId orderId) {
+        return orderJpaRepository.findById(orderId.value())
+                .map(orderPersistenceMapper::orderEntityToOrder);
+    }
 }
