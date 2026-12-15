@@ -5,7 +5,7 @@ import mptc.gov.kh.ecommerce.payment.messaging.mapper.PaymentMessagingMapper;
 import mptc.gov.kh.ecommerce.rocketmq.consumer.RocketMQConsumer;
 import mptc.gov.kh.ecommerce.rocketmq.model.PaymentOrderStatus;
 import mptc.gov.kh.ecommerce.rocketmq.model.PaymentRequestModel;
-import lombok.RequiredArgsConstructor;
+
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
 import org.springframework.messaging.Message;
